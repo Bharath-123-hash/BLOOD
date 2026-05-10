@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Information about a registered donor or user",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "area": { "type": "string" },
+        "lastDonationDate": { "type": "string", "format": "date-time" },
+        "isAvailable": { "type": "boolean" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "timestamp": { "type": "number" }
+          }
+        },
+        "isAdmin": { "type": "boolean" }
+      },
+      "required": ["uid", "phoneNumber", "bloodGroup", "isAvailable"]
+    },
+    "EmergencyRequest": {
+      "title": "Emergency Request",
+      "description": "A SOS request for blood requirements",
+      "type": "object",
+      "properties": {
+        "hospitalName": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "units": { "type": "number" },
+        "urgency": { "type": "string", "enum": ["Normal", "High"] },
+        "contactNumber": { "type": "string" },
+        "patientName": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        },
+        "requesterId": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "completed", "cancelled"] },
+        "createdAt": { "type": "object" },
+        "acceptedBy": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["hospitalName", "bloodGroup", "units", "urgency", "contactNumber", "location", "requesterId", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile collection"
+    },
+    "/requests/{requestId}": {
+      "schema": "EmergencyRequest",
+      "description": "Emergency blood requests collection"
+    }
+  }
+}
